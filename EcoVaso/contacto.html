@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración inicial -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título -->
+    <title>Contacto | EcoVaso</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Icono del sitio -->
+    <link rel="icon" type="image/png" href="./img/EcoInnova-Logo.png">
+</head>
+<body>
+
+    <!-- Header con menú -->
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="./img/EcoInnova-Logo.png" alt="Logo de EcoInnova Corp.">
+            </a>
+        </div>
+
+        <nav>
+            <ul>
+                <!-- Opciones del menú -->
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="producto.html">Producto</a></li>
+                <li><a href="sobre_nosotros.html">Quiénes Somos</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+
+                <!-- Carrito -->
+                <li class="cart-link-nav">
+                    <a href="carrito.html" title="Ver Carrito">
+                        <img src="./img/carrito.png" alt="Carrito de Compras" id="nav-cart-icon">
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="section-padding">
+
+        <!-- Título -->
+        <h1 class="text-center">Ponte en Contacto con EcoInnova Corp.</h1>
+
+        <p class="text-center" style="margin-bottom: 3rem;">
+            Utiliza el formulario para hacer preguntas o solicitar cotizaciones para pedidos grandes.
+        </p>
+
+        <!-- Contenedor en dos columnas -->
+        <section class="contact-grid">
+
+            <!-- Formulario -->
+            <div class="contact-form-container">
+                <h2>Envíanos un Mensaje</h2>
+
+                <!-- Mensaje de éxito (oculto) -->
+                <div id="mensajeExito" style="display: none; padding: 1rem; margin-bottom: 1.5rem; border: 1px solid var(--color-primario); background-color: var(--color-fondo-claro); color: var(--color-primario); font-weight: bold; border-radius: 5px;">
+                    ¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.
+                </div>
+
+                <!-- Formulario de envío -->
+                <form id="contactForm" action="#" method="POST">
+
+                    <!-- Campos -->
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Tu Nombre" required>
+
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="asunto" placeholder="Consulta General o Pedido Mayorista" required>
+
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="6" placeholder="Detalla aquí tu consulta..." required></textarea>
+
+                    <!-- Botón -->
+                    <button type="submit" class="cta-button">Enviar Mensaje</button>
+                </form>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="contact-info-container">
+                <h2>Información de Contacto</h2>
+
+                <!-- Datos principales -->
+                <h3>Datos de Comunicación</h3>
+                <ul>
+                    <li>📧 <b>Email:</b> <a href="mailto:contacto@ecovaso.com">contacto@ecovaso.com</a></li>
+                    <li>📞 <b>Teléfono:</b> +54 9 11 XXXX-XXXX</li>
+                </ul>
+
+                <!-- Redes sociales -->
+                <h3>Redes Sociales (Únete a la Causa)</h3>
+                <ul>
+                    <li><a href="#" target="_blank">Instagram</a></li>
+                    <li><a href="#" target="_blank">Facebook</a></li>
+                    <li><a href="#" target="_blank">LinkedIn</a></li>
+                </ul>
+
+                <!-- Ubicación -->
+                <h3 style="margin-top: 2rem;">Ubicación</h3>
+                <p>
+                    <b>Nuestras oficinas centrales están en:</b>
+                    <i>
+                        Avenida Madero 1850, Piso 12, Oficina B
+                        Puerto Madero, C1107
+                        Ciudad Autónoma de Buenos Aires, Argentina.
+                    </i>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 EcoInnova Corp. | Promoviendo la Conciencia Ambiental.</p>
+    </footer>
+
+    <!-- Script -->
+    <script src="js/main.js"></script>
+</body>
+</html>

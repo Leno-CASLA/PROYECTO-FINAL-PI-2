@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título -->
+    <title>Tu Carrito | EcoVaso</title>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Icono -->
+    <link rel="icon" type="image/png" href="./img/EcoInnova-Logo.png">
+</head>
+<body>
+
+    <!-- Header con logo + menú -->
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <img src="./img/EcoInnova-Logo.png" alt="Logo de EcoInnova Corp.">
+            </a>
+        </div>
+
+        <nav>
+            <ul>
+                <!-- Navegación -->
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="producto.html">Producto</a></li>
+                <li><a href="sobre_nosotros.html">Quiénes Somos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+
+                <!-- Icono de carrito -->
+                <li class="cart-link-nav">
+                    <a href="carrito.html" class="active" title="Ver Carrito">
+                        <img src="./img/carrito.png" alt="Carrito de Compras" id="nav-cart-icon">
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenido principal del carrito -->
+    <main class="section-padding">
+        <div class="cart-container">
+
+            <!-- Título -->
+            <h1>🛒 Finalizar Pedido EcoVaso</h1>
+
+            <!-- Precio por unidad -->
+            <p>El precio del EcoVaso es de <b>$15.00 USD</b> por unidad.</p>
+
+            <!-- Selección de cantidad -->
+            <div class="cart-item">
+                <h2>EcoVaso Biodegradable</h2>
+
+                <label for="quantity">Cantidad a Comprar:</label>
+
+                <!-- Input de cantidad -->
+                <input type="number" id="quantity" value="1" min="1" oninput="calculateTotal()">
+            </div>
+
+            <!-- Formulario de datos del comprador -->
+            <form id="checkoutForm" class="checkout-form" onsubmit="event.preventDefault(); finalizeOrder();">
+
+                <h2>1. Datos del Comprador y Envío</h2>
+
+                <!-- Nombre -->
+                <label for="nombre">Nombre Completo:</label>
+                <input type="text" id="nombre" required placeholder="Ingresa tu nombre">
+
+                <!-- Email -->
+                <label for="email">Correo Electrónico:</label>
+                <input type="email" id="email" required placeholder="ejemplo@correo.com">
+
+                <!-- Dirección -->
+                <label for="direccion">Dirección de Envío Completa:</label>
+                <textarea id="direccion" rows="3" required placeholder="Calle, número, ciudad, código postal"></textarea>
+
+                <!-- Total dinámico -->
+                <p id="cart-total-display">Total: $15.00 USD</p>
+
+                <!-- Botón de compra -->
+                <button type="submit" class="cta-button">
+                    Pagar y Finalizar Pedido
+                </button>
+            </form>
+
+            <!-- Enlace para volver -->
+            <a href="producto.html" style="display: block; margin-top: 1rem;">&#x2190; Volver a la página del producto</a>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 EcoInnova Corp. | Promoviendo la Conciencia Ambiental.</p>
+    </footer>
+
+    <!-- Modal de compra exitosa -->
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content">
+
+            <!-- Botón cerrar -->
+            <button id="modal-close-btn" onclick="closeModal()">×</button>
+
+            <h2>¡Compra Exitosa! 🎉</h2>
+
+            <!-- Contenido generado por JS -->
+            <div id="modal-content-details"></div>
+
+            <p style="text-align: center; margin-top: 20px; font-weight: bold; color: var(--color-secundario);">
+                ¡Gracias por tu compromiso sostenible!
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Script general -->
+    <script src="js/main.js"></script>
+
+    <script>
+        /* --- Constante con el precio unitario --- */
+        const PRICE = 15.00;
+
+        /* --- Calcula el total según cantidad --- */
+        function calculateTotal() {
+            const quantityInput = document.getElementById('quantity');
+            const totalDisplay = document.getElementById('cart-total-display');
+
+            let quantity = parseInt(quantityInput.value, 10);
+
+            if (isNaN(quantity) || quantity < 1) {
+                quantity = 1;
+                quantityInput.value = 1;
+            }
+
+            const total = (quantity * PRICE).toFixed(2);
+            totalDisplay.innerText = `Total: $${total} USD`;
+        }
+
+        /* --- Oculta el modal --- */
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        /* --- Finaliza el pedido y muestra el resumen --- */
+        function finalizeOrder() {
+
+            // Obtiene datos del formulario
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const direccion = document.getElementById('direccion').value;
+            const quantity = document.getElementById('quantity').value;
+            const total = document.getElementById('cart-total-display').innerText.split(': ')[1];
+
+            // HTML generado para el resumen
+            const summaryHTML = `
+                <p><strong>Resumen del Pedido:</strong></p>
+                <p>- Producto: EcoVaso Biodegradable</p>
+                <p>- Cantidad: ${quantity} EcoVaso(s)</p>
+                <p>- Total a pagar: <strong>${total}</strong></p>
+                <hr style="margin: 10px 0; border-color: #eee;">
+                <p><strong>Datos de Envío:</strong></p>
+                <p>- Nombre: ${nombre}</p>
+                <p>- Email: ${email}</p>
+                <p>- Dirección: ${direccion}</p>
+            `;
+
+            // Inyecta resumen en el modal
+            document.getElementById('modal-content-details').innerHTML = summaryHTML;
+
+            // Muestra el modal
+            document.getElementById('successModal').style.display = 'flex';
+
+            // Resetea formulario
+            document.getElementById('checkoutForm').reset();
+            document.getElementById('quantity').value = 1;
+            calculateTotal();
+        }
+
+        // Calcula total al cargar la página
+        document.addEventListener('DOMContentLoaded', calculateTotal);
+    </script>
+</body>
+</html>
